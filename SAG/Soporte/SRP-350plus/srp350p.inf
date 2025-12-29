@@ -1,0 +1,108 @@
+;
+;	Printer Installation File
+;
+;	 List of supported printers, manufacturers
+;
+
+[Version]
+Signature="$Windows NT$"
+Provider=%SA%
+ClassGUID={4D36E979-E325-11CE-BFC1-08002BE10318}
+Class=Printer
+;DriverPackageType=PlugAndPlay
+DriverVer=04/16/2018,3.5.0.0
+CatalogFile=SRP350plus.cat
+DriverIsolation	= 0
+
+[PrinterPackageInstallation.x86]
+PackageAware=TRUE
+CoreDriverDependencies={D20EA372-DD35-4950-9ED8-A6335AFE79F0}
+
+[PrinterPackageInstallation.amd64]
+PackageAware=TRUE
+CoreDriverDependencies={D20EA372-DD35-4950-9ED8-A6335AFE79F0}
+
+;
+; Manufacturer section.
+;
+; This section lists all of the manufacturers
+; that we will display in the Dialog box
+;
+
+[Manufacturer]
+"BIXOLON" = BIXOLON, NTx86.6.0,NTamd64,NTamd64.6.0
+
+;
+; Model Specifications Section
+;
+
+[BIXOLON]
+"BIXOLON SRP-350plus" = SRP350P.GPD , BIXOLONSRP-350plus6EA0 , BIXOLONSRP-350plus6EA0
+"BIXOLON SRP-350plus" = SRP350P.GPD , USBPRINT\BIXOLONSRP-350plus6EA0, LPTENUM\BIXOLONSRP-350plus6EA0
+
+[BIXOLON.NTx86.6.0]
+"BIXOLON SRP-350plus" = SRP350P.Vista , BIXOLONSRP-350plus6EA0 , BIXOLONSRP-350plus6EA0
+"BIXOLON SRP-350plus" = SRP350P.Vista , USBPRINT\BIXOLONSRP-350plus6EA0, LPTENUM\BIXOLONSRP-350plus6EA0
+
+[BIXOLON.NTamd64]
+"BIXOLON SRP-350plus" = SRP350P.GPD , BIXOLONSRP-350plus6EA0 , BIXOLONSRP-350plus6EA0
+"BIXOLON SRP-350plus" = SRP350P.GPD , USBPRINT\BIXOLONSRP-350plus6EA0, LPTENUM\BIXOLONSRP-350plus6EA0
+
+[BIXOLON.NTamd64.6.0]
+"BIXOLON SRP-350plus" = SRP350P.Vista , BIXOLONSRP-350plus6EA0 , BIXOLONSRP-350plus6EA0
+"BIXOLON SRP-350plus" = SRP350P.Vista , USBPRINT\BIXOLONSRP-350plus6EA0, LPTENUM\BIXOLONSRP-350plus6EA0
+
+;
+; Installer section(s) referenced above.
+
+
+[SRP350P.GPD]
+CopyFiles=@SRP350P.dll,@SRP350P.GPD,@UI350P.ini,@UI350P.dll,@UNI350P.dll,MON350P,PRO350P
+DataSection=UNIDRV_DATA
+DataFile=SRP350P.GPD
+LanguageMonitor=%MON350P%
+PrintProcessor=%PRO350P%
+Include=NTPRINT.INF
+Needs=UNIDRV_DATA,UNIDRV.OEM
+
+[SRP350P.Vista]
+CopyFiles=@SRP350P.dll,@SRP350P.GPD,@UI350P.ini,@UI350P.dll,@UNI350P.dll,MON350P,PRO350P
+DataFile=SRP350P.GPD
+LanguageMonitor=%MON350P%
+PrintProcessor=%PRO350P%
+CoreDriverSections="{D20EA372-DD35-4950-9ED8-A6335AFE79F0},UNIDRV_DATA,UNIDRV.OEM
+
+
+[MON350P]
+MON350P.dll,,,0x00000004
+
+[PRO350P]
+PRO350P.dll,,,0x00000004
+
+[DestinationDirs]
+DefaultDestDir=66000
+PRO350P=66001
+MON350P=66002
+
+
+[SourceDisksNames]
+1 = %disk1%,,,\Driver64
+
+[SourceDisksNames.x86]
+1 = %disk1%,,,\Driver32
+
+[SourceDisksFiles]
+SRP350P.dll 	= 1
+MON350P.dll	= 1
+PRO350P.dll	= 1
+srp350p.gpd	= 1
+UI350P.dll	= 1
+UNI350P.dll	= 1
+UI350P.INI	= 1
+
+[Strings]
+PrinterClassName="Printers"
+SA="BIXOLON"
+disk1="BIXOLON Printer Driver Setup Disk"
+MON350P="BXL Language Monitor SRP350plus,MON350P.DLL"
+PRO350P="BXL PRINT PROCESSOR SRP350plus,PRO350P.DLL"

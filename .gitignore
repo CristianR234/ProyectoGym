@@ -1,0 +1,7 @@
+# Bases de datos grandes
+SAG/BD/BDSAG_OLD.mdb
+SAG/BD/BDSAG_OLD (2).mdb
+SAG/BD/*.mdb
+
+# Archivos de log
+*.log
